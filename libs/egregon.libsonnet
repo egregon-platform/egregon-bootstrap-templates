@@ -18,6 +18,27 @@ local k8s = import 'k8s.libsonnet';
   // services/egregon/core/agentsgroup (NativeGroupName); it needs only the full Workspace path.
   nativeGroupName(workspace, namespace, name):: 'egregon:agentsgroup:' + workspace + '/' + namespace + '/' + name,
 
+  // The member UID is unknown at render time. kubectl runs this helper in the calling member's environment.
+  kubeconfig(server, ca, workspace, namespace='default'):: {
+    apiVersion: 'v1',
+    kind: 'Config',
+    clusters: [{ name: workspace, cluster: {
+      server: server + '/clusters/' + workspace,
+      'certificate-authority-data': std.base64(ca),
+    } }],
+    contexts: [{ name: workspace, context: { cluster: workspace, namespace: namespace, user: 'agent' } }],
+    'current-context': workspace,
+    users: [{ name: 'agent', user: { exec: {
+      apiVersion: 'client.authentication.k8s.io/v1',
+      interactiveMode: 'Never',
+      command: '/bin/sh',
+      args: ['-c', |||
+        exec /usr/bin/jq -n --rawfile token "$EGREGON_RUNTIME_TOKEN_FILE" '
+          {apiVersion: "client.authentication.k8s.io/v1", kind: "ExecCredential", status: {token: ($token | rtrimstr("\n"))}}'
+      |||],
+    } } }],
+  },
+
   // agents maps a displayed alias to an Agent name of the same namespace.
   agentsGroup(name, namespace, agents, wave=1):: {
     apiVersion: 'egregon.ai/v1alpha1',

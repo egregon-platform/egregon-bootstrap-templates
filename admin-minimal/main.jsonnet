@@ -11,9 +11,21 @@ local namespace = 'default';
 // sandbox_storage_class_name: absent = cluster default class; any string, including '', is passed natively.
 function(route_kind, route_name, model, instance_id, route_namespace='', sandbox_storage='', sandbox_storage_class_name=null)
   local name = 'adm-' + instance_id;
+  local configName = name + '-kcp';
   local storage = if sandbox_storage == '' then '1Gi' else if sandbox_storage == 'none' then null else sandbox_storage;
   [
-    egregon.sandbox(name, namespace, sandboxImage, wave=1, storage=storage, storage_class_name=sandbox_storage_class_name),
+    {
+      apiVersion: 'v1',
+      kind: 'ConfigMap',
+      metadata: { name: configName, namespace: namespace, annotations: { 'egregon.ai/sync-wave': '0' } },
+      data: { config: std.manifestJson(egregon.kubeconfig(std.extVar('kcp_server'), std.extVar('kcp_ca'), workspace, namespace)) },
+    },
+    egregon.sandbox(name, namespace, sandboxImage, wave=1, storage=storage, storage_class_name=sandbox_storage_class_name) {
+      spec+: {
+        volumes: [{ name: 'kubeconfig', configMap: { name: configName } }],
+        volume_mounts: [{ name: 'kubeconfig', mountPath: '/work/.home/.kube', readOnly: true }],
+      },
+    },
   ] + egregon.agent(
     name,
     namespace,

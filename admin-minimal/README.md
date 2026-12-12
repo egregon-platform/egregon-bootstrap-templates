@@ -4,8 +4,9 @@ Source of the `admin-bootstrap` ClusterTemplate. The Egregon Tenant-controller o
 human launches it from the onboarding wizard with a ClusterTemplateRun, and the Template-controller renders
 `main.jsonnet` and is the only writer of the outputs.
 
-External variables (set by the ClusterTemplate source): `workspace` (the Workspace path of the Run) and `sandbox_image`
-(the Sandbox executor image of the installation). Top-level string arguments: `route_kind` (`Route` or `ClusterRoute`),
+External variables (set by the ClusterTemplate source): `workspace` (the Workspace path of the Run), `sandbox_image`
+(the Sandbox executor image of the installation), `kcp_server` (internal HTTPS base URL without a trailing slash)
+and `kcp_ca` (public PEM CA bundle for that server). Supply these before upgrading the template. Top-level string arguments: `route_kind` (`Route` or `ClusterRoute`),
 `route_namespace` (`Route` only), `route_name`, `model`, and the hidden `instance_id` (a UUID chosen once by the launcher).
 Optional string arguments choose the Sandbox work disk: `sandbox_storage` (absent or empty: persistent 1Gi; `none`: ephemeral
 work directory in the executor container's writable layer, without PVC or volume; otherwise the size, e.g. `5Gi`) and `sandbox_storage_class_name` (absent: cluster default
@@ -15,6 +16,7 @@ suspend and Pod replacement; there is no migration between modes and the ephemer
 
 | Kind | Name | Content |
 | --- | --- | --- |
+| `ConfigMap` | `adm-<instance_id>-kcp` | read-only `config` in the member’s `$HOME/.kube`, no token |
 | `Sandbox` | `adm-<instance_id>` | installed executor image, `default` namespace |
 | `Agent` | `adm-<instance_id>` | selected Route and model, default Bucket `files`, minimal placeholder instructions, shown in the UI |
 | `AgentsGroup` | `adm-<instance_id>` | one member: the Agent (`default` namespace) |
@@ -22,3 +24,5 @@ suspend and Pod replacement; there is no migration between modes and the ephemer
 
 Every name derives from `instance_id` alone, so a separate launch never adopts an existing output. The grant is limited to this
 Workspace; no rule is defined here.
+
+Run `kubectl auth whoami` directly in the agent shell. The `exec` credential plugin uses the current member’s rotating token. Only trusted administrators should be able to change the kubeconfig ConfigMap: it contains a command run by `kubectl`. The mount reserves the `.kube` directory for this configuration.

@@ -19,3 +19,5 @@ annotations; the Kubernetes constructors' Argo wave option is not passed.
 
 `clusterBucket` takes the presigned URL TTL, versioning status and object-lock
 setting explicitly. It adds no lifecycle or expiration policy.
+
+`egregon.kubeconfig(server, ca, workspace, namespace='default')` returns a kubeconfig object. Supply the installation’s HTTPS base URL (no trailing slash), public PEM CA and full Workspace path. Use `std.manifestJson` for the `config` key of a trusted ConfigMap, as in `admin-minimal`. The executor provides `/bin/sh`, `/usr/bin/jq` and the caller’s `EGREGON_RUNTIME_TOKEN_FILE`. No token is rendered and no permissions are granted.
