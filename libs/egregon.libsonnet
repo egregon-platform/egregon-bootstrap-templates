@@ -150,7 +150,7 @@ local k8s = import 'k8s.libsonnet';
     spec: {
       parameters_schema: parameters_schema,
       source: {
-        repoURL: 'https://github.com/zefir01/egregon-bootstrap-templates.git',
+        repoURL: 'https://github.com/egregon-platform/egregon-bootstrap-templates.git',
         targetRevision: revision,
         path: path,
         directory: { include: 'main.jsonnet' },
