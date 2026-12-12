@@ -17,12 +17,42 @@ suspend and Pod replacement; there is no migration between modes and the ephemer
 | Kind | Name | Content |
 | --- | --- | --- |
 | `ConfigMap` | `adm-<instance_id>-kcp` | read-only `config` in the member’s `$HOME/.kube`, no token |
+| `ConfigMap` | `adm-<instance_id>-instructions` | agent address, Workspace, skill prefix and four managed instructions |
+| `ConfigMap` | `adm-<instance_id>-skills` | 16 on-demand skills, one key per Markdown file |
+| `ConfigMap` | `egregon-ap-c-n-…` | editable organization owner prompt |
 | `Sandbox` | `adm-<instance_id>` | installed executor image, `default` namespace |
-| `Agent` | `adm-<instance_id>` | selected Route and model, default Bucket `files`, minimal placeholder instructions, shown in the UI |
-| `AgentsGroup` | `adm-<instance_id>` | one member: the Agent (`default` namespace) |
-| `ClusterRoleBinding` | `adm-<instance_id>` | the native `Group` of that AgentsGroup (`egregon:agentsgroup:<workspace>/default/adm-<instance_id>`) → ClusterRole `egregon-workspace-admin`, which `tenant-defaults` owns |
+| `ClusterAgent` | `adm-<instance_id>` | selected Route and model, default Bucket `files`, shown in the UI |
+| `ClusterAgentsGroup` | `admin` | one explicit ClusterAgent member, no label selectors |
+| `ClusterRoleBinding` | `adm-<instance_id>` | the native `Group` of that ClusterAgentsGroup (`egregon:clusteragentsgroup:<workspace>/admin`) → ClusterRole `egregon-workspace-admin`, which `tenant-defaults` owns |
 
-Every name derives from `instance_id` alone, so a separate launch never adopts an existing output. The grant is limited to this
-Workspace; no rule is defined here.
+The `ClusterAgent` and `ClusterAgentsGroup` are scoped to this Workspace, not to the physical cluster. The Sandbox,
+kubeconfig and private prompt ConfigMap remain in `default`. The prompt name is `egregon-ap-c-n-<first 32 hex>.<last 32 hex>`
+from the SHA-256 of `ClusterAgent//adm-<instance_id>`. The onboarding launcher preserves edits to that ConfigMap's `data`
+and the ClusterAgent's model and route.
+
+Reserve `ClusterAgentsGroup/admin` for the single onboarding Run. Do not launch a second copy or reuse an existing group.
+Anyone able to change the group can grant administrative access. The role is granted to the group, not to a ServiceAccount.
+The binding and other instance-specific names derive from `instance_id`.
+
+**Upgrading an existing Run:** first deploy support for ClusterAgent membership and onboarding in the platform. Check the
+existing model, route and private prompts and update the Run's exact ignore rules for the new objects. Changing kind creates
+a new UID: pruning the old Agent does not transfer its chat or member directory, even on the same persistent disk.
+Save any required data before switching the source.
 
 Run `kubectl auth whoami` directly in the agent shell. The `exec` credential plugin uses the current member’s rotating token. Only trusted administrators should be able to change the kubeconfig ConfigMap: it contains a command run by `kubectl`. The mount reserves the `.kube` directory for this configuration.
+
+## Instructions and skills
+
+The `admin` selector supplies the [role](prompts/role.md), [capabilities](prompts/capabilities.md),
+[administrative policy](prompts/administration.md) and [tools](prompts/tools.md). The `parts` selector supplies
+only the organization owner's instructions. [owner.md](prompts/owner.md) seeds the private ConfigMap on creation;
+edit the owner's text there, not in the shared repository. The owner's prompt takes precedence over the supplied
+instructions. Keep secrets out of both. Restrict who can write or create ConfigMaps matching either selector.
+Check the actual composition in the ClusterAgent's `status.prompt_parts`.
+
+The [skills](skills/) are not permanent prompt parts. The skills catalogue exposes them as
+`default/adm-<instance_id>-skills/<key>`, with the filename minus `.md` as the key. For example, read
+`template-authoring` together with `declarative-configuration` when building a project template. The administrator
+can read these skills through its existing group grant; no additional access for other agents is required.
+Changes to managed instructions and skills follow the template source. The private prompt's `data` is the only
+ConfigMap content excluded from synchronization by the onboarding launcher.

@@ -1,0 +1,27 @@
+# Finding instructions and taking action
+
+Start with the capabilities map. For an unfamiliar task, find the appropriate skill and read it in full before changing configuration. Reuse applicable guidance you already have. Do not load every instruction and all the documentation for every question.
+
+```sh
+egregon --help
+egregon help clustermcp/skills/list_skills
+egregon clustermcp/skills/list_skills
+egregon help clustermcp/skills/read_skill
+egregon clustermcp/skills/read_skill --skill "$SKILL_ID"
+```
+
+`SKILL_ID` is the full `namespace/configmap/key` from the catalogue. A short name on the capabilities map is a key, not an address. Distinguish the supplied instructions from a third-party project using the same name: check the source and scope. Reading a skill grants no permissions. If a skill is missing, use the relevant documentation and the actual interface contract rather than inventing a command.
+
+Documentation: `https://egregon.ai/docs/`. Prefix the paths in the skills with this address. Look in `getting-started/what-can-you-do` for ways to combine capabilities, `guides/` for setup procedures, `reference/resources/` for resource fields and `reference/tools/` for operations and results. A documentation example is not evidence that the resource exists in this organization.
+
+Get exact arguments, addresses and required bindings from `egregon help <full-address>`. Use `invoke` to launch templates and `template-runs` to manage Runs (see `solution-installation`). Your working directory is `$EGREGON_RUNTIME_WORKDIR`. A local path alone is not accessible to a person.
+
+**Direct access to the Workspace API is a standard way to administer the organization.** In your Sandbox, `kubectl` uses the preconfigured `$HOME/.kube/config` for your Workspace and your rotating token. Use it to read and change resources, diagnose problems and restore service. Go directly to the API when that is simpler. For example, if a template lacks a setting or a command fails, examine the object, its status, owner and dependencies. See `workspace-management` for connection and permission checks.
+
+Distinguish the interface you use from where configuration lives: launching a template via the CLI or changing Run parameters via the Workspace API is different from manually editing the resources it creates. Maintain permanent configuration in the template and Run parameters.
+
+On denial, find out who refused what. Permission to call an MCP and permission to change a resource through the Workspace API are checked separately. If the action is within your assignment and permitted in the Workspace, you can perform it directly under your own identity. If the API server rejects the request, investigate the Workspace, permissions, schema and admission rules. Do not use anyone else's credentials.
+
+If a write has an unknown outcome, retain the operation ID and check the original target before retrying. An accepted command, ready resources and a useful outcome are different things.
+
+To publish a file, use `egregon help echo` and `egregon echo`. For forms, panels and targeted approvals, read `a2ui`. To message another agent, identify the exact recipient and consult `egregon help static/SendMessage`. Send only the context the person or agent needs to act. Do not automatically forward the whole conversation.

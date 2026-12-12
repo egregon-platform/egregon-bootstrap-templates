@@ -5,7 +5,7 @@ A self-contained subset of the libraries in `zefir01/ai-platform` at `8ac7bc581`
 - `k8s.libsonnet`: `cluster_role`, `role`, `roleBinding`, `clusterRoleBinding` from
   `infra/argo/libs/k8s.libsonnet`, expressed as methods with `::`.
 - `egregon.libsonnet`: scoped `permission` and paired role/binding `grant` from
-  `egregon-templates/libs/egregon.libsonnet`, plus the bootstrap `clusterBucket` template and the minimal `sandbox`, `agent`, `agentsGroup` and `nativeGroupName` constructors of `admin-minimal`.
+  `egregon-templates/libs/egregon.libsonnet`, plus bootstrap helpers including `clusterBucket`, `sandbox`, `agent` and `agentsGroup`. Use `nativeGroupName(workspace, namespace, name)` for an AgentsGroup or `nativeClusterGroupName(workspace, name)` for a ClusterAgentsGroup.
 
 `protocolAdapter`, `template` and `parameters` (the closed string-argument schema of a Template) serve the ready consumer templates; `mcpController`, `mcp` and `mcpControllerRights` (the kcp rights an SDK McpController's ServiceAccount needs, plus `get` of its named Secrets) serve the database MCP templates; `envoy.libsonnet` holds their shared Envoy configuration and image pin.
 

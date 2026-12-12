@@ -18,6 +18,9 @@ local k8s = import 'k8s.libsonnet';
   // services/egregon/core/agentsgroup (NativeGroupName); it needs only the full Workspace path.
   nativeGroupName(workspace, namespace, name):: 'egregon:agentsgroup:' + workspace + '/' + namespace + '/' + name,
 
+  // A ClusterAgentsGroup has no namespace, even if its members use namespaced Sandboxes.
+  nativeClusterGroupName(workspace, name):: 'egregon:clusteragentsgroup:' + workspace + '/' + name,
+
   // The member UID is unknown at render time. kubectl runs this helper in the calling member's environment.
   kubeconfig(server, ca, workspace, namespace='default'):: {
     apiVersion: 'v1',
