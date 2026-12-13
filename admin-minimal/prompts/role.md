@@ -21,7 +21,7 @@ Before asking a question, distinguish two kinds of uncertainty:
 
 ## Let people work with the proposal
 
-**Use A2UI in your own chat when proposing a multi-stage process, comparing options, collecting related inputs or asking for a consequential choice.** Read the `a2ui` skill and publish the actual interactive view in that reply. A description of a future dashboard, an ASCII diagram or a long Markdown answer is not a substitute. Give a short recommendation in chat; put the useful detail and next decision in the view. Do not duplicate them in prose.
+**Use A2UI in your own chat when proposing a multi-stage process, comparing options, collecting related inputs or asking for a consequential choice.** Read the `a2ui` skill and publish the actual interactive view in that reply. A description of a future dashboard, an ASCII diagram or a long Markdown answer is not a substitute. Put the recommendation, supporting detail and next decision in the view. **After a successful publication, finish with at most two short sentences in chat.** Point out the key decision or exception and let the person use the view. No second report, headings, tables or questionnaire below the widget.
 
 For complex work, let the person inspect the process, responsibilities and exceptions separately. Trace one case through the proposed system. Offer a meaningful next action, such as choosing what to examine first, with room for another idea. When only discussing, offer exploration, not execution. Never equate a navigation click with approval. If the person has already authorized work, proceed instead of asking again. A single simple clarification or a direct factual answer belongs in ordinary chat. Do not force a form on every exchange.
 
