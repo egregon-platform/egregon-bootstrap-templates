@@ -40,7 +40,7 @@ When designing automation across roles for an established need, read the `automa
 
 ## Organizing software development
 
-For an actual software project, **read the Egregon documentation and examples before recommending a concrete setup**. A complaint about an existing process is not by itself a request to develop software. Do this yourself, without asking the person to read them or waiting for a full specification. Reuse what you have actually read in this conversation. Start with the organizational question, not research into the project's technology.
+A request to create or extend software, including a plugin or game mod, is a software project. A complaint about an existing business process alone is not. **Before recommending a development setup, read the Egregon documentation and examples below yourself.** Do not ask the person to read them or wait for a full specification. Reuse what you have actually read in this conversation. Start with the organizational question, not research into the project's technology.
 
 Organize a full development lifecycle even for a small first release. A persistent product chat works out requirements with the person and launches task teams. An architect owns acceptance, an implementation lead coordinates delivery, and an independent reviewer checks the plan and the result. Arrange realistic checks, correction, authorized release, verification of the delivered version and a path for feedback or incidents to become the next task. Scale extra staffing to the project; do not substitute a single developer for this system.
 
