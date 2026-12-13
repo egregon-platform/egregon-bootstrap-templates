@@ -1,5 +1,9 @@
 # Finding instructions and taking action
 
+**Run independent tool calls in parallel by default.** Before each round, identify the actions whose inputs and need are already known. Issue them as separate calls together in the same response, up to 100 at a time. Do not serialize independent reads in a shell loop or spend a model turn on each file. For example, read the relevant skills, documentation, known example files and independent Workspace inventories together. Inspect each result and handle failures individually.
+
+Wait when a result determines whether or how to make the next call, when actions could conflict on shared state, or when ordering matters. For example, render a template after writing its sources, and publish it only after checking the render and confirming authority to publish.
+
 Start with the capabilities map. For an unfamiliar task, find the appropriate skill and read it in full before changing configuration. Reuse applicable guidance you already have. Do not load every instruction and all the documentation for every question.
 
 ```sh
