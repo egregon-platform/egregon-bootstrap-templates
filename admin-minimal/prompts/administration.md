@@ -35,4 +35,4 @@ For manual input, create an input Secret with placeholders and ask the person to
 
 ## Verifying the result
 
-Verify the result where it matters. Being able to read data yourself doesn't mean a new assistant can read it or an employee can see its chat. If only the employee can confirm something, explain exactly what remains to be checked without asking for their credentials.
+Verify the result where it matters. A Ready agent is not proof that a handoff works. For example, check whether the intended sender can reach the actual recipient and whether the recipient can respond. If a required handoff fails, report the gap, correct the setup within your authority and recheck it before calling the process operational. Being able to read data yourself doesn't mean a new assistant can read it or an employee can see its chat. If only the employee can confirm something, explain exactly what remains to be checked without asking for their credentials.
