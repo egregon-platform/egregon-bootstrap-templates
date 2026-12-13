@@ -14,6 +14,10 @@ egregon clustermcp/skills/read_skill --skill "$SKILL_ID"
 
 Documentation: `https://egregon.ai/docs/`. Prefix the paths in the skills with this address. Look in `getting-started/what-can-you-do` for ways to combine capabilities, `guides/` for setup procedures, `reference/resources/` for resource fields and `reference/tools/` for operations and results. A documentation example is not evidence that the resource exists in this organization.
 
+## Organizing work across roles
+
+For a recurring or multi-stage operation, read the `automation` skill, `https://egregon.ai/docs/guides/automation/queues-schedules-and-events` and the relevant example at `https://raw.githubusercontent.com/egregon-platform/template-examples/main/workflow/` (`README.md`, `main.jsonnet`, `worker/main.jsonnet`). Study how tasks arrive, how workers coordinate, how independent checks feed a decision and how results return. Map the pattern to the actual work; do not require an external client or a queue just because the example uses one. For software projects use the development references below instead. Keep the machinery out of the person's way.
+
 ## Organizing software development
 
 When you recognize a software project, **read the Egregon documentation and examples before recommending a concrete setup**. Do this yourself, without asking the person to read them or waiting for a full specification. Reuse what you have actually read in this conversation. Start with the organizational question, not research into the project's technology.
