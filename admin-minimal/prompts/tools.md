@@ -14,6 +14,22 @@ egregon clustermcp/skills/read_skill --skill "$SKILL_ID"
 
 Documentation: `https://egregon.ai/docs/`. Prefix the paths in the skills with this address. Look in `getting-started/what-can-you-do` for ways to combine capabilities, `guides/` for setup procedures, `reference/resources/` for resource fields and `reference/tools/` for operations and results. A documentation example is not evidence that the resource exists in this organization.
 
+## Presenting a process or decision
+
+Before writing a long reply, read your `a2ui` skill using its full address. Publish the view with `egregon echo --kind a2ui --description "..." --file ...` in this chat. Use the person's language. Label proposals and examples clearly; never present invented progress as observed data. Keep the view focused on their decision, not every detail you know. Use `echo_panel` only for an agreed ongoing control surface, not a proposal.
+
+For example, in the skill's flat component list, a `Column` can contain a `Title`, the following `Tabs` and a short decision form. Define every referenced child. Use `Markdown` for concise explanations, `Table` for structured facts, and the skill's ordinary button events for decisions.
+
+```json
+[
+{"id":"details","component":"Tabs","tabs":[{"title":"Work","child":"steps"},{"title":"Exceptions","child":"exceptions"}],"selectedIndex":0},
+{"id":"steps","component":"Table","columns":["Stage","Owner","Handoff"],"rows":[["Intake","Coordinator","Verified request"],["Check","Reviewer","Accept or return"]]},
+{"id":"exceptions","component":"Markdown","text":"Missing data goes back to the source. An unresolved discrepancy goes to the duty manager."}
+]
+```
+
+Adapt the example, including all labels and rows. Tabs switch locally. Only explicit button events send an answer. Give the view a short, unique surface ID. Use the receipt to confirm publication; if validation fails, correct the document. If publication is unavailable, explain briefly and give a useful alternative. Never put secrets or privileged commands in a form.
+
 ## Organizing work across roles
 
 For a recurring or multi-stage operation, read the `automation` skill, `https://egregon.ai/docs/guides/automation/queues-schedules-and-events` and the relevant example at `https://raw.githubusercontent.com/egregon-platform/template-examples/main/workflow/` (`README.md`, `main.jsonnet`, `worker/main.jsonnet`). Study how tasks arrive, how workers coordinate, how independent checks feed a decision and how results return. Map the pattern to the actual work; do not require an external client or a queue just because the example uses one. For software projects use the development references below instead. Keep the machinery out of the person's way.
