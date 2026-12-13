@@ -10,7 +10,14 @@ local adminGroup = 'admin';
 
 // sandbox_storage: '' = default 1Gi persistent disk, 'none' = ephemeral work directory in the container's writable layer, otherwise a size.
 // sandbox_storage_class_name: absent = cluster default class; any string, including '', is passed natively.
-function(route_kind, route_name, model, instance_id, route_namespace='', sandbox_storage='', sandbox_storage_class_name=null, effort=null)
+function(route_kind, route_name, model, instance_id, route_namespace='', sandbox_storage='', sandbox_storage_class_name=null)
+  // Match the logical model IDs from the onboarding catalogue, not upstream aliases.
+  local effort =
+    if std.startsWith(model, 'gpt-') then 'high'
+    else if std.member(['claude-opus-4-5', 'claude-opus-4-6', 'claude-sonnet-4-6'], model) then 'high'
+    else if model == 'claude-haiku-4-5' then null
+    else if std.startsWith(model, 'claude-') then 'xhigh'
+    else null;
   local name = 'adm-' + instance_id;
   local configName = name + '-kcp';
   local storage = if sandbox_storage == '' then '1Gi' else if sandbox_storage == 'none' then null else sandbox_storage;
@@ -91,7 +98,6 @@ function(route_kind, route_name, model, instance_id, route_namespace='', sandbox
       },
       spec: {
         model: model,
-        // The launcher checks the selected provider and model. Older Runs omit this argument.
         [if effort != null then 'effort']: effort,
         route: { kind: route_kind, name: route_name } + (if route_kind == 'Route' then { namespace: route_namespace } else {}),
         sandbox: { namespace: namespace, name: name },
