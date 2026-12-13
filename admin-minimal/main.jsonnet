@@ -10,7 +10,7 @@ local adminGroup = 'admin';
 
 // sandbox_storage: '' = default 1Gi persistent disk, 'none' = ephemeral work directory in the container's writable layer, otherwise a size.
 // sandbox_storage_class_name: absent = cluster default class; any string, including '', is passed natively.
-function(route_kind, route_name, model, instance_id, route_namespace='', sandbox_storage='', sandbox_storage_class_name=null)
+function(route_kind, route_name, model, instance_id, route_namespace='', sandbox_storage='', sandbox_storage_class_name=null, effort=null)
   local name = 'adm-' + instance_id;
   local configName = name + '-kcp';
   local storage = if sandbox_storage == '' then '1Gi' else if sandbox_storage == 'none' then null else sandbox_storage;
@@ -91,6 +91,8 @@ function(route_kind, route_name, model, instance_id, route_namespace='', sandbox
       },
       spec: {
         model: model,
+        // The launcher checks the selected provider and model. Older Runs omit this argument.
+        [if effort != null then 'effort']: effort,
         route: { kind: route_kind, name: route_name } + (if route_kind == 'Route' then { namespace: route_namespace } else {}),
         sandbox: { namespace: namespace, name: name },
         default_bucket: { kind: 'ClusterBucket', name: 'files' },

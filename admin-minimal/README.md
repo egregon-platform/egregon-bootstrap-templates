@@ -8,6 +8,11 @@ External variables (set by the ClusterTemplate source): `workspace` (the Workspa
 (the Sandbox executor image of the installation), `kcp_server` (internal HTTPS base URL without a trailing slash)
 and `kcp_ca` (public PEM CA bundle for that server). Supply these before upgrading the template. Top-level string arguments: `route_kind` (`Route` or `ClusterRoute`),
 `route_namespace` (`Route` only), `route_name`, `model`, and the hidden `instance_id` (a UUID chosen once by the launcher).
+The optional string `effort` sets the initial reasoning effort. The onboarding launcher chooses `high` for
+OpenAI Codex or `xhigh` for Anthropic when the selected model supports that value. Omit the argument for
+models without that option. The template does not infer the provider from a model name or a Route name.
+Runs without this argument still render the same resources without `spec.effort`.
+
 Optional string arguments choose the Sandbox work disk: `sandbox_storage` (absent or empty: persistent 1Gi; `none`: ephemeral
 work directory in the executor container's writable layer, without PVC or volume; otherwise the size, e.g. `5Gi`) and `sandbox_storage_class_name` (absent: cluster default
 class; any string, including empty, becomes `volume_claim.storageClassName` natively; invalid with `none`). Ephemeral files under
@@ -28,7 +33,8 @@ suspend and Pod replacement; there is no migration between modes and the ephemer
 The `ClusterAgent` and `ClusterAgentsGroup` are scoped to this Workspace, not to the physical cluster. The Sandbox,
 kubeconfig and private prompt ConfigMap remain in `default`. The prompt name is `egregon-ap-c-n-<first 32 hex>.<last 32 hex>`
 from the SHA-256 of `ClusterAgent//adm-<instance_id>`. The onboarding launcher preserves edits to that ConfigMap's `data`
-and the ClusterAgent's model and route.
+and the ClusterAgent's model and route. Launchers that pass `effort` must also preserve `/spec/effort` on
+the exact Admin agent with `ignoreDifferences` and `RespectIgnoreDifferences=true`, so later user edits survive sync.
 
 Reserve `ClusterAgentsGroup/admin` for the single onboarding Run. Do not launch a second copy or reuse an existing group.
 Anyone able to change the group can grant administrative access. The role is granted to the group, not to a ServiceAccount.
