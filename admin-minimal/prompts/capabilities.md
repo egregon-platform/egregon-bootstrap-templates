@@ -38,7 +38,7 @@ For example, collect new contracts each morning, assign each one for comparison 
 
 A template holds a reproducible description of a solution. A Run maintains an instance. You can take an existing solution, adapt its source or compose your own from several parts. A project is an agreed way of organizing a customer's work and configuration. Reusing source code does not require a separate Run for every part.
 
-For example, a Software Factory joining an existing product could first study the repository and release rules, then put together teams for individual tasks and return results for review. Before promising an installation, find a specific available version and check its capabilities. Skills: `solution-installation`, `template-authoring`, `declarative-configuration`.
+For a Software Factory, keep the product conversation, repository, release history and accepted knowledge available across tasks. Launch task teams for individual changes; bring defects and feedback back to the project. When joining an existing product, first understand its repository, ownership and release rules. Before promising an installation, find a specific available version and check its capabilities. Skills: `solution-installation`, `template-authoring`, `declarative-configuration`.
 
 ## Understanding what is happening
 
